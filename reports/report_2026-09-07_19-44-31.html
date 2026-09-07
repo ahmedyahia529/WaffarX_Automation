@@ -1,0 +1,6159 @@
+
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>WaffarX Automation Report</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:#eef3f8;
+    color:#222;
+    padding:40px;
+}
+
+.container{
+    max-width:1500px;
+    margin:auto;
+}
+
+.header{
+    background:linear-gradient(135deg,#005bea,#00c6fb);
+    color:white;
+    padding:35px;
+    border-radius:18px;
+    box-shadow:0 12px 35px rgba(0,0,0,.20);
+}
+
+.header h1{
+    font-size:38px;
+}
+
+.header p{
+    margin-top:10px;
+    font-size:17px;
+    opacity:.95;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+    margin-top:30px;
+}
+
+.card{
+    background:white;
+    border-radius:15px;
+    padding:22px;
+    box-shadow:0 8px 25px rgba(0,0,0,.08);
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-6px);
+}
+
+.card span{
+    color:#777;
+    font-size:14px;
+}
+
+.card h2{
+    margin-top:12px;
+    font-size:30px;
+}
+
+.blue{border-left:6px solid #007bff;}
+.green{border-left:6px solid #28a745;}
+.red{border-left:6px solid #dc3545;}
+.orange{border-left:6px solid #ff9800;}
+.purple{border-left:6px solid #7b1fa2;}
+.cyan{border-left:6px solid #00bcd4;}
+
+.progress-container{
+    margin-top:35px;
+}
+
+.progress-title{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:10px;
+    font-weight:600;
+}
+
+.progress{
+    height:25px;
+    background:#ddd;
+    border-radius:30px;
+    overflow:hidden;
+}
+
+.progress-bar{
+    height:100%;
+    width:100.0%;
+    background:linear-gradient(90deg,#00c853,#64dd17);
+    border-radius:30px;
+}
+
+.table-box{
+    margin-top:40px;
+    background:white;
+    border-radius:18px;
+    overflow:hidden;
+    box-shadow:0 10px 30px rgba(0,0,0,.08);
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+thead{
+    background:#005bea;
+    color:white;
+}
+
+th{
+    padding:18px;
+    font-size:16px;
+}
+
+td{
+    padding:18px;
+    border-bottom:1px solid #eee;
+    text-align:center;
+}
+
+tbody tr:hover{
+    background:#f5f9ff;
+}
+
+.pass{
+    color:#28a745;
+    font-weight:bold;
+}
+
+.fail{
+    color:#dc3545;
+    font-weight:bold;
+}
+
+.badge-pass{
+    background:#d4edda;
+    color:#28a745;
+    padding:8px 18px;
+    border-radius:25px;
+    font-weight:600;
+}
+
+.badge-fail{
+    background:#f8d7da;
+    color:#dc3545;
+    padding:8px 18px;
+    border-radius:25px;
+    font-weight:600;
+}
+
+a{
+    text-decoration:none;
+    background:#007bff;
+    color:white;
+    padding:8px 15px;
+    border-radius:8px;
+    transition:.3s;
+}
+
+a:hover{
+    background:#0056b3;
+}
+
+.footer{
+    margin-top:40px;
+    text-align:center;
+    color:#666;
+    font-size:14px;
+}
+
+.details-btn{
+    background:#005bea;
+    color:white;
+    border:none;
+    padding:8px 14px;
+    border-radius:8px;
+    cursor:pointer;
+    font-family:'Poppins',sans-serif;
+}
+
+.details-btn:hover{
+    background:#0045b5;
+}
+
+.details-row{
+    display:none;
+    background:#f7f9fc;
+}
+
+.details-content{
+    text-align:left;
+    padding:20px;
+    font-size:14px;
+    line-height:1.8;
+    white-space:pre-wrap;
+}
+
+.section-summary-row{
+
+position:relative;
+
+overflow:hidden;
+
+}
+
+.section-summary-row:hover{
+
+background:#F4F7FB !important;
+
+transform:translateY(-1px);
+
+}
+
+.section-summary-selected{
+
+background:linear-gradient(
+135deg,
+#6366F1,
+#4F46E5
+) !important;
+
+color:white;
+
+box-shadow:0 6px 18px rgba(79,70,229,.25);
+
+}
+
+.section-summary-selected td{
+
+color:white !important;
+
+font-weight:600;
+
+}
+
+.ripple{
+
+position:absolute;
+
+border-radius:50%;
+
+transform:scale(0);
+
+background:rgba(255,255,255,.45);
+
+pointer-events:none;
+
+animation:ripple .6s ease-out;
+
+}
+
+@keyframes ripple{
+
+to{
+
+transform:scale(8);
+
+opacity:0;
+
+}
+
+}
+
+.table-box{
+
+transition:
+opacity .25s ease,
+transform .25s ease;
+
+}
+
+.table-loading{
+
+opacity:.25;
+
+transform:translateY(8px);
+
+pointer-events:none;
+
+}
+
+.test-row{
+
+opacity:1;
+
+transform:translateY(0);
+
+transition:
+opacity .25s ease,
+transform .25s ease;
+
+}
+
+.test-row.animate{
+
+opacity:0;
+
+transform:translateY(12px);
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+
+        <div class="header">
+
+            <h1>🚀 WaffarX Automation Report</h1>
+
+            <p>
+                Generated Automatically after Automation Execution
+            </p>
+
+        </div>
+
+
+        <div class="cards">
+
+            <div class="card blue">
+
+                <span>Execution Time</span>
+
+                <p>2026-09-07 19:44:31</p>
+
+            </div>
+
+
+            <div class="card cyan">
+
+                <span>Execution Duration</span>
+
+                <h2>262.03s</h2>
+
+            </div>
+
+
+            <div class="card green">
+
+                <span>Passed</span>
+
+                <h2>5</h2>
+
+            </div>
+
+
+            <div class="card red">
+
+                <span>Failed</span>
+
+                <h2>0</h2>
+
+            </div>
+
+
+            <div class="card orange">
+
+                <span>Total Tests</span>
+
+                <h2>5</h2>
+
+            </div>
+
+
+            <div class="card purple">
+
+                <span>Pass Rate</span>
+
+                <h2>100.0%</h2>
+
+            </div>
+
+        </div>
+
+
+        <div class="progress-container">
+
+            <div class="progress-title">
+
+                <span>Automation Success Rate</span>
+
+                <span>100.0%</span>
+
+            </div>
+
+            <div class="progress">
+
+                <div class="progress-bar"></div>
+
+            </div>
+
+        </div>
+        
+        <div style="
+        display:flex;
+        align-items:center;
+        gap:15px;
+        margin-top:35px;
+        margin-bottom:15px;
+        flex-wrap:wrap;
+        ">
+
+        <input
+        id="searchBox"
+        type="text"
+        placeholder="🔍 Search Test..."
+        style="
+        padding:10px 15px;
+        border:1px solid #ddd;
+        border-radius:8px;
+        width:260px;
+        font-family:Poppins;
+        font-size:14px;
+        ">
+
+        <select
+        id="searchMode"
+        style="
+        padding:10px;
+        border:1px solid #ddd;
+        border-radius:8px;
+        font-family:Poppins;
+        ">
+
+        <option value="name">
+        Search Test
+        </option>
+
+        <option value="logs">
+        Search Logs
+        </option>
+
+        <option value="both">
+        Search Both
+        </option>
+
+        </select>
+
+        <select
+        id="statusFilter"
+        style="
+        padding:10px;
+        border:1px solid #ddd;
+        border-radius:8px;
+        font-family:Poppins;
+        ">
+
+        <option value="All">All Status</option>
+        <option value="PASS">PASS</option>
+        <option value="FAIL">FAIL</option>
+
+        </select>
+
+        <select
+        id="sectionFilter"
+        style="
+        padding:10px;
+        border:1px solid #ddd;
+        border-radius:8px;
+        font-family:Poppins;
+        ">
+
+        <option value="All">All Sections</option>
+
+        </select>
+
+        <div
+        id="filterCounter"
+        style="
+        margin-left:auto;
+        font-weight:600;
+        color:#666;
+        ">
+        Showing 0 Tests
+        </div>
+
+        </div>
+        
+
+        <div class="table-box">
+
+        <div style="
+        padding:20px;
+        font-size:22px;
+        font-weight:700;
+        color:#005bea;
+        border-bottom:1px solid #eee;
+        ">
+
+        📊 Section Summary
+
+        </div>
+
+        <table>
+
+        <thead>
+
+        <tr>
+
+        <th>Section</th>
+
+        <th>Passed</th>
+
+        <th>Failed</th>
+
+        <th>Total</th>
+
+        <th>Pass Rate</th>
+
+        </tr>
+
+        </thead>
+
+        <tbody>
+
+        
+
+        <tr
+        class="section-summary-row"
+        data-section="All"
+        style="
+        cursor:pointer;
+        background:#f8fbff;
+        font-weight:bold;
+        ">
+
+        <td>🌍 All Sections</td>
+
+        <td style="color:#28a745;">5</td>
+
+        <td style="color:#dc3545;">0</td>
+
+        <td>5</td>
+
+        <td>
+
+        <span style="
+        background:#005bea;
+        color:white;
+        padding:6px 14px;
+        border-radius:20px;
+        ">
+
+        100.0%
+
+        </span>
+
+        </td>
+
+        </tr>
+
+        
+
+        <tr
+        class="section-summary-row"
+        data-section="📝 Discover"
+        style="
+        cursor:pointer;
+        transition:.2s;
+        ">
+
+        <td style="text-align:left;font-weight:600;">
+        📝 Discover
+        </td>
+
+        <td style="color:#28a745;font-weight:bold;">
+        5
+        </td>
+
+        <td style="color:#dc3545;font-weight:bold;">
+        0
+        </td>
+
+        <td>
+        5
+        </td>
+
+        <td>
+
+        <span style="
+        background:#28a745;
+        color:white;
+        padding:6px 14px;
+        border-radius:20px;
+        font-weight:600;
+        ">
+
+        100.0%
+
+        </span>
+
+        </td>
+
+        </tr>
+
+        
+        
+        </tbody>
+
+        </table>
+
+        </div>
+
+        
+
+        <div class="table-box">
+
+        <table>
+
+        <thead>
+
+        <tr>
+
+        <th>#</th>
+
+        <th>Test Case</th>
+
+        <th>Status</th>
+
+        <th>Screenshot</th>
+
+        <th>Details</th>
+
+        </tr>
+
+        </thead>
+
+        <tbody>
+
+        
+
+                <tr style="
+                    background:#f4f8ff;
+                    
+                ">
+
+                    <td colspan="5"
+                    style="
+                        padding:18px;
+                        text-align:center;
+                        font-size:20px;
+                        font-weight:700;
+                        color:#005bea;
+                        border-top:3px solid #005bea;
+                        border-bottom:3px solid #d8e8ff;
+                    ">
+
+                        📝 Discover
+
+                    </td>
+
+                </tr>
+
+                
+        
+        <tr
+        class="test-row"
+        data-name="Open Discover Page"
+        data-status="PASS"
+        data-section="📝 Discover"
+        data-override="No"
+        data-logs="[INFO] Running Discover Page Validation [STEP] Step 1 - Open Home [STEP] Opening WaffarX Home Page [STEP] Waiting Home Page To Load [STEP] Checking Login Status [INFO] Login Required [STEP] Logging In [PASS] Login Completed Successfully [INFO] Checking For Home Popup [INFO] No Home Popup Found [STEP] Login Completed [STEP] Navigating Back To Home Page [STEP] Home Page Loaded [STEP] Step 2 - Open Discover Page [STEP] Opening Discover Page [STEP] Click Discover [STEP] Waiting Discover Page Loading [STEP] Validating Discover URL [STEP] Waiting Featured Stores [STEP] Discover Page Loaded Successfully [PASS] Discover Page Validation Passed"
+        >
+
+        <td>1</td>
+
+        <td style="text-align:left;font-weight:500;">
+            Open Discover Page
+        </td>
+
+        <td>
+            
+                    <span class="badge-pass">
+                    PASS
+                    </span>
+                    
+        </td>
+
+        <td>
+            <span style="color:#999;">—</span>
+        </td>
+
+        <td>
+            <button
+                onclick="toggleDetails('details_1')"
+                style="
+                    background:#005bea;
+                    color:white;
+                    border:none;
+                    padding:8px 14px;
+                    border-radius:8px;
+                    cursor:pointer;
+                ">
+                Show
+            </button>
+        </td>
+
+        </tr>
+
+        <tr id="details_1" style="display:none;background:#fafafa;">
+
+        <td colspan="5">
+
+        <div style="
+        padding:20px;
+        text-align:left;
+        ">
+
+        <h3 style="
+        margin-bottom:15px;
+        font-size:20px;
+        ">
+
+        📜 Execution Details
+
+        </h3>
+
+        
+
+        
+
+        <div style="
+        background:#1e1e1e;
+        padding:15px;
+        border-radius:10px;
+        overflow:auto;
+        ">
+
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Running Discover Page Validation
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Step 1 - Open Home
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Opening WaffarX Home Page
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Waiting Home Page To Load
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Checking Login Status
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Login Required
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Logging In
+        </div>
+        
+        <div style="
+        color:#28a745;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [PASS] Login Completed Successfully
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Checking For Home Popup
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] No Home Popup Found
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Login Completed
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Navigating Back To Home Page
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Home Page Loaded
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Step 2 - Open Discover Page
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Opening Discover Page
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Click Discover
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Waiting Discover Page Loading
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Validating Discover URL
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Waiting Featured Stores
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Discover Page Loaded Successfully
+        </div>
+        
+        <div style="
+        color:#28a745;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [PASS] Discover Page Validation Passed
+        </div>
+        
+
+        </div>
+
+        </div>
+
+        </td>
+
+        </tr>
+        
+        
+        <tr
+        class="test-row"
+        data-name="Featured Products Next and Previous Carousel Button"
+        data-status="PASS"
+        data-section="📝 Discover"
+        data-override="Yes"
+        data-logs="[INFO] Running Featured Products Carousel Validation [STEP] Step 1 - Read Initial Featured Products [STEP] Step 2 - Navigate Forward Through Featured Products [STEP] Step 2.1 - Click Next Button [PASS] New Featured Product(s) displayed successfully [STEP] Step 2.2 - Click Next Button [PASS] New Featured Product(s) displayed successfully [STEP] Step 2.3 - Click Next Button [PASS] New Featured Product(s) displayed successfully [STEP] Step 2.4 - Click Next Button [PASS] New Featured Product(s) displayed successfully [STEP] Step 2.5 - Click Next Button [PASS] New Featured Product(s) displayed successfully [STEP] Step 2.6 - Click Next Button [PASS] New Featured Product(s) displayed successfully [STEP] Step 2.7 - Click Next Button [PASS] New Featured Product(s) displayed successfully [STEP] Step 2.8 - Click Next Button [PASS] New Featured Product(s) displayed successfully [STEP] Step 2.9 - Click Next Button [PASS] New Featured Product(s) displayed successfully [STEP] Step 2.10 - Click Next Button [INFO] Next Button Is No Longer Visible [PASS] Forward Navigation Completed (9 clicks) [STEP] Step 3 - Navigate Back Through Featured Products [STEP] Step 3.1 - Click Previous Button [STEP] Previous Featured Product(s) displayed successfully [STEP] Step 3.2 - Click Previous Button [STEP] Previous Featured Product(s) displayed successfully [STEP] Step 3.3 - Click Previous Button [FAIL] Featured Products carousel did not change after clicking Previous"
+        >
+
+        <td>2</td>
+
+        <td style="text-align:left;font-weight:500;">
+            Featured Products Next and Previous Carousel Button
+        </td>
+
+        <td>
+            
+                    <span class="badge-pass">
+                    PASS
+                    </span>
+                    <br>
+                    <small style="color:#ff9800;">
+                    ⚠️ Manual Override
+                    </small>
+                    
+        </td>
+
+        <td>
+            <a href="../screenshots/Featured Products Next and Previous Carousel Button_2026-09-07_19-41-21.png" target="_blank">🔍 View Screenshot</a>
+        </td>
+
+        <td>
+            <button
+                onclick="toggleDetails('details_2')"
+                style="
+                    background:#005bea;
+                    color:white;
+                    border:none;
+                    padding:8px 14px;
+                    border-radius:8px;
+                    cursor:pointer;
+                ">
+                Show
+            </button>
+        </td>
+
+        </tr>
+
+        <tr id="details_2" style="display:none;background:#fafafa;">
+
+        <td colspan="5">
+
+        <div style="
+        padding:20px;
+        text-align:left;
+        ">
+
+        <h3 style="
+        margin-bottom:15px;
+        font-size:20px;
+        ">
+
+        📜 Execution Details
+
+        </h3>
+
+        
+        <div style="
+        color:#ff9800;
+        font-weight:bold;
+        margin-bottom:12px;
+        ">
+        ✅ Manual Override (FAIL → PASS)
+        </div>
+        
+
+        
+
+                <div style="
+                margin-bottom:18px;
+                padding:18px;
+                border-radius:12px;
+                background:#fffaf5;
+                border-left:6px solid #ff9800;
+                box-shadow:0 4px 12px rgba(0,0,0,.08);
+                ">
+
+                    <div style="
+                    font-size:18px;
+                    font-weight:700;
+                    color:#e65100;
+                    margin-bottom:12px;
+                    ">
+                    🧠 Root Cause
+                    </div>
+
+                    <div style="
+                    color:#444;
+                    line-height:1.8;
+                    margin-bottom:18px;
+                    ">
+
+                    Unknown Error
+
+                    </div>
+
+                    <div style="
+                    font-size:18px;
+                    font-weight:700;
+                    color:#1565c0;
+                    margin-bottom:12px;
+                    ">
+                    📍 Last Successful Step
+                    </div>
+
+                    <div style="
+                    color:#444;
+                    line-height:1.8;
+                    margin-bottom:18px;
+                    ">
+
+                    Step 3.3 - Click Previous Button
+
+                    </div>
+
+                    <div style="
+                    font-size:18px;
+                    font-weight:700;
+                    color:#2e7d32;
+                    margin-bottom:12px;
+                    ">
+                    💡 Suggested Fix
+                    </div>
+
+                    <div style="
+                    color:#444;
+                    line-height:1.8;
+                    ">
+
+                    Review the execution logs and stack trace.
+
+                    </div>
+
+                </div>
+
+                
+
+        <div style="
+        background:#1e1e1e;
+        padding:15px;
+        border-radius:10px;
+        overflow:auto;
+        ">
+
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Running Featured Products Carousel Validation
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Step 1 - Read Initial Featured Products
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Step 2 - Navigate Forward Through Featured Products
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Step 2.1 - Click Next Button
+        </div>
+        
+        <div style="
+        color:#28a745;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [PASS] New Featured Product(s) displayed successfully
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Step 2.2 - Click Next Button
+        </div>
+        
+        <div style="
+        color:#28a745;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [PASS] New Featured Product(s) displayed successfully
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Step 2.3 - Click Next Button
+        </div>
+        
+        <div style="
+        color:#28a745;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [PASS] New Featured Product(s) displayed successfully
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Step 2.4 - Click Next Button
+        </div>
+        
+        <div style="
+        color:#28a745;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [PASS] New Featured Product(s) displayed successfully
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Step 2.5 - Click Next Button
+        </div>
+        
+        <div style="
+        color:#28a745;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [PASS] New Featured Product(s) displayed successfully
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Step 2.6 - Click Next Button
+        </div>
+        
+        <div style="
+        color:#28a745;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [PASS] New Featured Product(s) displayed successfully
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Step 2.7 - Click Next Button
+        </div>
+        
+        <div style="
+        color:#28a745;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [PASS] New Featured Product(s) displayed successfully
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Step 2.8 - Click Next Button
+        </div>
+        
+        <div style="
+        color:#28a745;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [PASS] New Featured Product(s) displayed successfully
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Step 2.9 - Click Next Button
+        </div>
+        
+        <div style="
+        color:#28a745;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [PASS] New Featured Product(s) displayed successfully
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Step 2.10 - Click Next Button
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Next Button Is No Longer Visible
+        </div>
+        
+        <div style="
+        color:#28a745;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [PASS] Forward Navigation Completed (9 clicks)
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Step 3 - Navigate Back Through Featured Products
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Step 3.1 - Click Previous Button
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Previous Featured Product(s) displayed successfully
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Step 3.2 - Click Previous Button
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Previous Featured Product(s) displayed successfully
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Step 3.3 - Click Previous Button
+        </div>
+        
+        <div style="
+        color:#dc3545;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [FAIL] Featured Products carousel did not change after clicking Previous
+        </div>
+        
+
+        </div>
+
+        </div>
+
+        </td>
+
+        </tr>
+        
+        
+        <tr
+        class="test-row"
+        data-name="Featured-Products See All Button"
+        data-status="PASS"
+        data-section="📝 Discover"
+        data-override="No"
+        data-logs="[INFO] Running Featured Products See All Validation [STEP] Step 1 - Open Discover Page [STEP] Step 2 - Open Featured Products [STEP] Click See All Featured Products [STEP] Waiting Featured Products Page [STEP] Waiting Featured Products Heading [STEP] Featured Products Page Heading Found [STEP] Waiting Filter Button [STEP] Featured Products Filter Button Found [STEP] Featured Products Page Loaded Successfully [STEP] Step 3 - Open First Product Cashback [INFO] Opening First Product Cashback [INFO] Cashback New Tab Opened [STEP] Waiting For Store Redirect [INFO] Redirected URL: https://incredideals.co/products/whoop-5-0-life-health-and-fitness-tracker-with-12-month-subscription?af_id=796a4084-8b12-4f58-8fe3-64af0319258d&utm_source=waffarx&afsrc=waffarad&afftoken=1726528 [STEP] Store Redirect Completed Successfully [STEP] Returned To Featured Products Tab [STEP] Step 4 - Check Cashback Popup [STEP] Checking Cashback Popup [INFO] Cashback Popup Found [STEP] Cashback Popup Closed Successfully [STEP] Step 5 - Open Product Store [INFO] Opening First Product Store [INFO] Store URL: https://www.waffarx.com/en-eg/incredideals-coupon [INFO] Store New Tab Opened [STEP] Waiting Store Page [STEP] Validating Store Shipping Section [STEP] Store Page Loaded Successfully [PASS] Returned To Featured Products Tab [STEP] Step 6 - Return To Discover Page [STEP] Returning To Discover Page [STEP] Returned To Discover Page Successfully [PASS] Featured Products See All Validation Passed"
+        >
+
+        <td>3</td>
+
+        <td style="text-align:left;font-weight:500;">
+            Featured-Products See All Button
+        </td>
+
+        <td>
+            
+                    <span class="badge-pass">
+                    PASS
+                    </span>
+                    
+        </td>
+
+        <td>
+            <span style="color:#999;">—</span>
+        </td>
+
+        <td>
+            <button
+                onclick="toggleDetails('details_3')"
+                style="
+                    background:#005bea;
+                    color:white;
+                    border:none;
+                    padding:8px 14px;
+                    border-radius:8px;
+                    cursor:pointer;
+                ">
+                Show
+            </button>
+        </td>
+
+        </tr>
+
+        <tr id="details_3" style="display:none;background:#fafafa;">
+
+        <td colspan="5">
+
+        <div style="
+        padding:20px;
+        text-align:left;
+        ">
+
+        <h3 style="
+        margin-bottom:15px;
+        font-size:20px;
+        ">
+
+        📜 Execution Details
+
+        </h3>
+
+        
+
+        
+
+        <div style="
+        background:#1e1e1e;
+        padding:15px;
+        border-radius:10px;
+        overflow:auto;
+        ">
+
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Running Featured Products See All Validation
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Step 1 - Open Discover Page
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Step 2 - Open Featured Products
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Click See All Featured Products
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Waiting Featured Products Page
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Waiting Featured Products Heading
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Featured Products Page Heading Found
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Waiting Filter Button
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Featured Products Filter Button Found
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Featured Products Page Loaded Successfully
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Step 3 - Open First Product Cashback
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Opening First Product Cashback
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Cashback New Tab Opened
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Waiting For Store Redirect
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Redirected URL: https://incredideals.co/products/whoop-5-0-life-health-and-fitness-tracker-with-12-month-subscription?af_id=796a4084-8b12-4f58-8fe3-64af0319258d&utm_source=waffarx&afsrc=waffarad&afftoken=1726528
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Store Redirect Completed Successfully
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Returned To Featured Products Tab
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Step 4 - Check Cashback Popup
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Checking Cashback Popup
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Cashback Popup Found
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Cashback Popup Closed Successfully
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Step 5 - Open Product Store
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Opening First Product Store
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Store URL: https://www.waffarx.com/en-eg/incredideals-coupon
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Store New Tab Opened
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Waiting Store Page
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Validating Store Shipping Section
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Store Page Loaded Successfully
+        </div>
+        
+        <div style="
+        color:#28a745;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [PASS] Returned To Featured Products Tab
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Step 6 - Return To Discover Page
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Returning To Discover Page
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Returned To Discover Page Successfully
+        </div>
+        
+        <div style="
+        color:#28a745;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [PASS] Featured Products See All Validation Passed
+        </div>
+        
+
+        </div>
+
+        </div>
+
+        </td>
+
+        </tr>
+        
+        
+        <tr
+        class="test-row"
+        data-name="Featured-Stores"
+        data-status="PASS"
+        data-section="📝 Discover"
+        data-override="No"
+        data-logs="[INFO] Running Featured Stores Validation [STEP] Step 1 - Open Discovery Page [STEP] Opening Discover Page [STEP] Click Discover [STEP] Waiting Discover Page Loading [STEP] Validating Discover URL [STEP] Waiting Featured Stores [STEP] Discover Page Loaded Successfully [STEP] Step 2 - Validate Featured Stores Section [INFO] Featured Stores Found: 10 [INFO] Stores: ['Amazon.eg', 'Dream 2000', 'Incredideals', 'Abu Auf', 'Kenzz', 'Feel22', 'Ironmist', '2B Egypt', 'Hedeya', 'Ch&Be'] [STEP] Step 3 - Validate Featured Stores One By One [STEP] Step 3.1 - Validate Featured Store [INFO] Store Name: Amazon.eg [INFO] Expected Store Path: https://www.waffarx.com/en-eg/amazon-eg-coupon [STEP] Opening Amazon.eg In New Tab [INFO] Switched To Store Tab: Amazon.eg [STEP] Waiting Amazon.eg Page To Load [STEP] Waiting For Store Redirect - Amazon.eg [INFO] Current URL: https://www.waffarx.com/en-eg/amazon-eg-coupon [PASS] Store URL validated for Amazon.eg [STEP] Validating Cash Back Terms for Amazon.eg [STEP] Cash Back Terms Found for Amazon.eg [STEP] Closing Amazon.eg Tab [STEP] Returning To Discover Tab [INFO] Returned To Featured Stores Page [STEP] Amazon.eg Validation Completed [PASS] Featured Store 1 Validation Passed [STEP] Step 3.2 - Validate Featured Store [INFO] Store Name: Dream 2000 [INFO] Expected Store Path: https://www.waffarx.com/en-eg/dream-2000-coupon [STEP] Opening Dream 2000 In New Tab [INFO] Switched To Store Tab: Dream 2000 [STEP] Waiting Dream 2000 Page To Load [STEP] Waiting For Store Redirect - Dream 2000 [INFO] Current URL: https://www.waffarx.com/en-eg/dream-2000-coupon [PASS] Store URL validated for Dream 2000 [STEP] Validating Cash Back Terms for Dream 2000 [STEP] Cash Back Terms Found for Dream 2000 [STEP] Closing Dream 2000 Tab [STEP] Returning To Discover Tab [INFO] Returned To Featured Stores Page [STEP] Dream 2000 Validation Completed [PASS] Featured Store 2 Validation Passed [STEP] Step 3.3 - Validate Featured Store [INFO] Store Name: Incredideals [INFO] Expected Store Path: https://www.waffarx.com/en-eg/incredideals-coupon [STEP] Opening Incredideals In New Tab [INFO] Switched To Store Tab: Incredideals [STEP] Waiting Incredideals Page To Load [STEP] Waiting For Store Redirect - Incredideals [INFO] Current URL: https://www.waffarx.com/en-eg/incredideals-coupon [PASS] Store URL validated for Incredideals [STEP] Validating Cash Back Terms for Incredideals [STEP] Cash Back Terms Found for Incredideals [STEP] Closing Incredideals Tab [STEP] Returning To Discover Tab [INFO] Returned To Featured Stores Page [STEP] Incredideals Validation Completed [PASS] Featured Store 3 Validation Passed [STEP] Step 3.4 - Validate Featured Store [INFO] Store Name: Abu Auf [INFO] Expected Store Path: https://www.waffarx.com/en-eg/abu-auf-coupon [STEP] Opening Abu Auf In New Tab [INFO] Switched To Store Tab: Abu Auf [STEP] Waiting Abu Auf Page To Load [STEP] Waiting For Store Redirect - Abu Auf [INFO] Current URL: https://www.waffarx.com/en-eg/abu-auf-coupon [PASS] Store URL validated for Abu Auf [STEP] Validating Cash Back Terms for Abu Auf [STEP] Cash Back Terms Found for Abu Auf [STEP] Closing Abu Auf Tab [STEP] Returning To Discover Tab [INFO] Returned To Featured Stores Page [STEP] Abu Auf Validation Completed [PASS] Featured Store 4 Validation Passed [STEP] Step 3.5 - Validate Featured Store [INFO] Store Name: Kenzz [INFO] Expected Store Path: https://www.waffarx.com/en-eg/kenzz-coupon [STEP] Opening Kenzz In New Tab [INFO] Switched To Store Tab: Kenzz [STEP] Waiting Kenzz Page To Load [STEP] Waiting For Store Redirect - Kenzz [INFO] Current URL: https://www.waffarx.com/en-eg/kenzz-coupon [PASS] Store URL validated for Kenzz [STEP] Validating Cash Back Terms for Kenzz [STEP] Cash Back Terms Found for Kenzz [STEP] Closing Kenzz Tab [STEP] Returning To Discover Tab [INFO] Returned To Featured Stores Page [STEP] Kenzz Validation Completed [PASS] Featured Store 5 Validation Passed [STEP] Step 3.6 - Validate Featured Store [INFO] Store Name: Feel22 [INFO] Expected Store Path: https://www.waffarx.com/en-eg/feel22-coupon [STEP] Opening Feel22 In New Tab [INFO] Switched To Store Tab: Feel22 [STEP] Waiting Feel22 Page To Load [STEP] Waiting For Store Redirect - Feel22 [INFO] Current URL: https://www.waffarx.com/en-eg/feel22-coupon [PASS] Store URL validated for Feel22 [STEP] Validating Cash Back Terms for Feel22 [STEP] Cash Back Terms Found for Feel22 [STEP] Closing Feel22 Tab [STEP] Returning To Discover Tab [INFO] Returned To Featured Stores Page [STEP] Feel22 Validation Completed [PASS] Featured Store 6 Validation Passed [STEP] Step 3.7 - Validate Featured Store [INFO] Store Name: Ironmist [INFO] Expected Store Path: https://www.waffarx.com/en-eg/ironmist-coupon [STEP] Opening Ironmist In New Tab [INFO] Switched To Store Tab: Ironmist [STEP] Waiting Ironmist Page To Load [STEP] Waiting For Store Redirect - Ironmist [INFO] Current URL: https://www.waffarx.com/en-eg/ironmist-coupon [PASS] Store URL validated for Ironmist [STEP] Validating Cash Back Terms for Ironmist [STEP] Cash Back Terms Found for Ironmist [STEP] Closing Ironmist Tab [STEP] Returning To Discover Tab [INFO] Returned To Featured Stores Page [STEP] Ironmist Validation Completed [PASS] Featured Store 7 Validation Passed [STEP] Step 3.8 - Validate Featured Store [INFO] Store Name: 2B Egypt [INFO] Expected Store Path: https://www.waffarx.com/en-eg/2b-egypt-coupon [STEP] Opening 2B Egypt In New Tab [INFO] Switched To Store Tab: 2B Egypt [STEP] Waiting 2B Egypt Page To Load [STEP] Waiting For Store Redirect - 2B Egypt [INFO] Current URL: https://www.waffarx.com/en-eg/2b-egypt-coupon [PASS] Store URL validated for 2B Egypt [STEP] Validating Cash Back Terms for 2B Egypt [STEP] Cash Back Terms Found for 2B Egypt [STEP] Closing 2B Egypt Tab [STEP] Returning To Discover Tab [INFO] Returned To Featured Stores Page [STEP] 2B Egypt Validation Completed [PASS] Featured Store 8 Validation Passed [STEP] Step 3.9 - Validate Featured Store [INFO] Store Name: Hedeya [INFO] Expected Store Path: https://www.waffarx.com/en-eg/hedeya-coupon [STEP] Opening Hedeya In New Tab [INFO] Switched To Store Tab: Hedeya [STEP] Waiting Hedeya Page To Load [STEP] Waiting For Store Redirect - Hedeya [INFO] Current URL: https://www.waffarx.com/en-eg/hedeya-coupon [PASS] Store URL validated for Hedeya [STEP] Validating Cash Back Terms for Hedeya [STEP] Cash Back Terms Found for Hedeya [STEP] Closing Hedeya Tab [STEP] Returning To Discover Tab [INFO] Returned To Featured Stores Page [STEP] Hedeya Validation Completed [PASS] Featured Store 9 Validation Passed [STEP] Step 3.10 - Validate Featured Store [INFO] Store Name: Ch&Be [INFO] Expected Store Path: https://www.waffarx.com/en-eg/ch-and-be-coupon [STEP] Opening Ch&Be In New Tab [INFO] Switched To Store Tab: Ch&Be [STEP] Waiting Ch&Be Page To Load [STEP] Waiting For Store Redirect - Ch&Be [INFO] Current URL: https://www.waffarx.com/en-eg/ch-and-be-coupon [PASS] Store URL validated for Ch&Be [STEP] Validating Cash Back Terms for Ch&Be [STEP] Cash Back Terms Found for Ch&Be [STEP] Closing Ch&Be Tab [STEP] Returning To Discover Tab [INFO] Returned To Featured Stores Page [STEP] Ch&Be Validation Completed [PASS] Featured Store 10 Validation Passed [STEP] Step 4 - Validate Return To Discover [STEP] Returned To Discover Page Successfully [PASS] Featured Stores Validation Passed"
+        >
+
+        <td>4</td>
+
+        <td style="text-align:left;font-weight:500;">
+            Featured-Stores
+        </td>
+
+        <td>
+            
+                    <span class="badge-pass">
+                    PASS
+                    </span>
+                    
+        </td>
+
+        <td>
+            <span style="color:#999;">—</span>
+        </td>
+
+        <td>
+            <button
+                onclick="toggleDetails('details_4')"
+                style="
+                    background:#005bea;
+                    color:white;
+                    border:none;
+                    padding:8px 14px;
+                    border-radius:8px;
+                    cursor:pointer;
+                ">
+                Show
+            </button>
+        </td>
+
+        </tr>
+
+        <tr id="details_4" style="display:none;background:#fafafa;">
+
+        <td colspan="5">
+
+        <div style="
+        padding:20px;
+        text-align:left;
+        ">
+
+        <h3 style="
+        margin-bottom:15px;
+        font-size:20px;
+        ">
+
+        📜 Execution Details
+
+        </h3>
+
+        
+
+        
+
+        <div style="
+        background:#1e1e1e;
+        padding:15px;
+        border-radius:10px;
+        overflow:auto;
+        ">
+
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Running Featured Stores Validation
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Step 1 - Open Discovery Page
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Opening Discover Page
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Click Discover
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Waiting Discover Page Loading
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Validating Discover URL
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Waiting Featured Stores
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Discover Page Loaded Successfully
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Step 2 - Validate Featured Stores Section
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Featured Stores Found: 10
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Stores: ['Amazon.eg', 'Dream 2000', 'Incredideals', 'Abu Auf', 'Kenzz', 'Feel22', 'Ironmist', '2B Egypt', 'Hedeya', 'Ch&Be']
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Step 3 - Validate Featured Stores One By One
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Step 3.1 - Validate Featured Store
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Store Name: Amazon.eg
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Expected Store Path: https://www.waffarx.com/en-eg/amazon-eg-coupon
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Opening Amazon.eg In New Tab
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Switched To Store Tab: Amazon.eg
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Waiting Amazon.eg Page To Load
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Waiting For Store Redirect - Amazon.eg
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Current URL: https://www.waffarx.com/en-eg/amazon-eg-coupon
+        </div>
+        
+        <div style="
+        color:#28a745;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [PASS] Store URL validated for Amazon.eg
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Validating Cash Back Terms for Amazon.eg
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Cash Back Terms Found for Amazon.eg
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Closing Amazon.eg Tab
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Returning To Discover Tab
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Returned To Featured Stores Page
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Amazon.eg Validation Completed
+        </div>
+        
+        <div style="
+        color:#28a745;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [PASS] Featured Store 1 Validation Passed
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Step 3.2 - Validate Featured Store
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Store Name: Dream 2000
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Expected Store Path: https://www.waffarx.com/en-eg/dream-2000-coupon
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Opening Dream 2000 In New Tab
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Switched To Store Tab: Dream 2000
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Waiting Dream 2000 Page To Load
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Waiting For Store Redirect - Dream 2000
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Current URL: https://www.waffarx.com/en-eg/dream-2000-coupon
+        </div>
+        
+        <div style="
+        color:#28a745;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [PASS] Store URL validated for Dream 2000
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Validating Cash Back Terms for Dream 2000
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Cash Back Terms Found for Dream 2000
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Closing Dream 2000 Tab
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Returning To Discover Tab
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Returned To Featured Stores Page
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Dream 2000 Validation Completed
+        </div>
+        
+        <div style="
+        color:#28a745;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [PASS] Featured Store 2 Validation Passed
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Step 3.3 - Validate Featured Store
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Store Name: Incredideals
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Expected Store Path: https://www.waffarx.com/en-eg/incredideals-coupon
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Opening Incredideals In New Tab
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Switched To Store Tab: Incredideals
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Waiting Incredideals Page To Load
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Waiting For Store Redirect - Incredideals
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Current URL: https://www.waffarx.com/en-eg/incredideals-coupon
+        </div>
+        
+        <div style="
+        color:#28a745;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [PASS] Store URL validated for Incredideals
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Validating Cash Back Terms for Incredideals
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Cash Back Terms Found for Incredideals
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Closing Incredideals Tab
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Returning To Discover Tab
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Returned To Featured Stores Page
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Incredideals Validation Completed
+        </div>
+        
+        <div style="
+        color:#28a745;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [PASS] Featured Store 3 Validation Passed
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Step 3.4 - Validate Featured Store
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Store Name: Abu Auf
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Expected Store Path: https://www.waffarx.com/en-eg/abu-auf-coupon
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Opening Abu Auf In New Tab
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Switched To Store Tab: Abu Auf
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Waiting Abu Auf Page To Load
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Waiting For Store Redirect - Abu Auf
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Current URL: https://www.waffarx.com/en-eg/abu-auf-coupon
+        </div>
+        
+        <div style="
+        color:#28a745;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [PASS] Store URL validated for Abu Auf
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Validating Cash Back Terms for Abu Auf
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Cash Back Terms Found for Abu Auf
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Closing Abu Auf Tab
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Returning To Discover Tab
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Returned To Featured Stores Page
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Abu Auf Validation Completed
+        </div>
+        
+        <div style="
+        color:#28a745;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [PASS] Featured Store 4 Validation Passed
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Step 3.5 - Validate Featured Store
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Store Name: Kenzz
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Expected Store Path: https://www.waffarx.com/en-eg/kenzz-coupon
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Opening Kenzz In New Tab
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Switched To Store Tab: Kenzz
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Waiting Kenzz Page To Load
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Waiting For Store Redirect - Kenzz
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Current URL: https://www.waffarx.com/en-eg/kenzz-coupon
+        </div>
+        
+        <div style="
+        color:#28a745;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [PASS] Store URL validated for Kenzz
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Validating Cash Back Terms for Kenzz
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Cash Back Terms Found for Kenzz
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Closing Kenzz Tab
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Returning To Discover Tab
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Returned To Featured Stores Page
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Kenzz Validation Completed
+        </div>
+        
+        <div style="
+        color:#28a745;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [PASS] Featured Store 5 Validation Passed
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Step 3.6 - Validate Featured Store
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Store Name: Feel22
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Expected Store Path: https://www.waffarx.com/en-eg/feel22-coupon
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Opening Feel22 In New Tab
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Switched To Store Tab: Feel22
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Waiting Feel22 Page To Load
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Waiting For Store Redirect - Feel22
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Current URL: https://www.waffarx.com/en-eg/feel22-coupon
+        </div>
+        
+        <div style="
+        color:#28a745;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [PASS] Store URL validated for Feel22
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Validating Cash Back Terms for Feel22
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Cash Back Terms Found for Feel22
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Closing Feel22 Tab
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Returning To Discover Tab
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Returned To Featured Stores Page
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Feel22 Validation Completed
+        </div>
+        
+        <div style="
+        color:#28a745;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [PASS] Featured Store 6 Validation Passed
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Step 3.7 - Validate Featured Store
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Store Name: Ironmist
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Expected Store Path: https://www.waffarx.com/en-eg/ironmist-coupon
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Opening Ironmist In New Tab
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Switched To Store Tab: Ironmist
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Waiting Ironmist Page To Load
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Waiting For Store Redirect - Ironmist
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Current URL: https://www.waffarx.com/en-eg/ironmist-coupon
+        </div>
+        
+        <div style="
+        color:#28a745;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [PASS] Store URL validated for Ironmist
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Validating Cash Back Terms for Ironmist
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Cash Back Terms Found for Ironmist
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Closing Ironmist Tab
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Returning To Discover Tab
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Returned To Featured Stores Page
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Ironmist Validation Completed
+        </div>
+        
+        <div style="
+        color:#28a745;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [PASS] Featured Store 7 Validation Passed
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Step 3.8 - Validate Featured Store
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Store Name: 2B Egypt
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Expected Store Path: https://www.waffarx.com/en-eg/2b-egypt-coupon
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Opening 2B Egypt In New Tab
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Switched To Store Tab: 2B Egypt
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Waiting 2B Egypt Page To Load
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Waiting For Store Redirect - 2B Egypt
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Current URL: https://www.waffarx.com/en-eg/2b-egypt-coupon
+        </div>
+        
+        <div style="
+        color:#28a745;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [PASS] Store URL validated for 2B Egypt
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Validating Cash Back Terms for 2B Egypt
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Cash Back Terms Found for 2B Egypt
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Closing 2B Egypt Tab
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Returning To Discover Tab
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Returned To Featured Stores Page
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] 2B Egypt Validation Completed
+        </div>
+        
+        <div style="
+        color:#28a745;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [PASS] Featured Store 8 Validation Passed
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Step 3.9 - Validate Featured Store
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Store Name: Hedeya
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Expected Store Path: https://www.waffarx.com/en-eg/hedeya-coupon
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Opening Hedeya In New Tab
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Switched To Store Tab: Hedeya
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Waiting Hedeya Page To Load
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Waiting For Store Redirect - Hedeya
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Current URL: https://www.waffarx.com/en-eg/hedeya-coupon
+        </div>
+        
+        <div style="
+        color:#28a745;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [PASS] Store URL validated for Hedeya
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Validating Cash Back Terms for Hedeya
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Cash Back Terms Found for Hedeya
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Closing Hedeya Tab
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Returning To Discover Tab
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Returned To Featured Stores Page
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Hedeya Validation Completed
+        </div>
+        
+        <div style="
+        color:#28a745;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [PASS] Featured Store 9 Validation Passed
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Step 3.10 - Validate Featured Store
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Store Name: Ch&Be
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Expected Store Path: https://www.waffarx.com/en-eg/ch-and-be-coupon
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Opening Ch&Be In New Tab
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Switched To Store Tab: Ch&Be
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Waiting Ch&Be Page To Load
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Waiting For Store Redirect - Ch&Be
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Current URL: https://www.waffarx.com/en-eg/ch-and-be-coupon
+        </div>
+        
+        <div style="
+        color:#28a745;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [PASS] Store URL validated for Ch&Be
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Validating Cash Back Terms for Ch&Be
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Cash Back Terms Found for Ch&Be
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Closing Ch&Be Tab
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Returning To Discover Tab
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Returned To Featured Stores Page
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Ch&Be Validation Completed
+        </div>
+        
+        <div style="
+        color:#28a745;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [PASS] Featured Store 10 Validation Passed
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Step 4 - Validate Return To Discover
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Returned To Discover Page Successfully
+        </div>
+        
+        <div style="
+        color:#28a745;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [PASS] Featured Stores Validation Passed
+        </div>
+        
+
+        </div>
+
+        </div>
+
+        </td>
+
+        </tr>
+        
+        
+        <tr
+        class="test-row"
+        data-name="Featured-Stores Products"
+        data-status="PASS"
+        data-section="📝 Discover"
+        data-override="No"
+        data-logs="[INFO] Running Featured Store Products Carousel Validation [STEP] Discovery Page Ready [STEP] Step 2 - Get Featured Stores [STEP] Featured Stores Found: 10 [STEP] Stores: ['Amazon.eg', 'Dream 2000', 'Incredideals', 'Abu Auf', 'Kenzz', 'Feel22', 'Ironmist', '2B Egypt', 'Hedeya', 'Ch&Be'] [STEP] Step 3 - Validate Featured Store Products Carousel [STEP] Step 3.1 - Validate Amazon.eg Products Carousel [STEP] Store 1/10: Amazon.eg [STEP] Opening Products For Amazon.eg [STEP] Opening Products For Amazon.eg [STEP] Waiting Products For Amazon.eg [INFO] Visible Products For Amazon.eg: ['TORNADO Gas Water Heater 10 L Petroleum Gas White GHE-C10CTE-W', 'Xiaomi 17T 5G Smartphone (12GB RAM, 256GB Storage), Leica 5x Periscope Camera, 6500mAh Battery, 6.59&quot; 120Hz AMOLED Display, 67W HyperCharge, Opal White + Free Redmi Watch 5 Active', 'Fresh Hammer Gas Cooker 90cm Black 16948, 60 * 90,Cooling fan,Touch Timer, 5 Burners'] [PASS] Products Opened Successfully for Amazon.eg [STEP] Validating Initial Products for Amazon.eg [STEP] Validating Products Carousel for Amazon.eg [INFO] Initial Carousel Transform: matrix(1, 0, 0, 1, 0, 0) [STEP] Moving Products Right For Amazon.eg [INFO] Next Click 1:  [INFO] Next Click 2:  [INFO] Next Click 3:  [INFO] Next Click 4:  [INFO] Next Click 5:  [INFO] Next Button No Longer Visible For Amazon.eg [INFO] Total Unique Products Seen For Amazon.eg: 8 [STEP] Returning Products To Start For Amazon.eg [INFO] Previous Button No Longer Visible For Amazon.eg [INFO] Final Carousel Transform: matrix(1, 0, 0, 1, 0, 0) [INFO] Initial Carousel Transform: matrix(1, 0, 0, 1, 0, 0) [PASS] Products Carousel Validated For Amazon.eg [PASS] Products Carousel Validation Passed for Amazon.eg [STEP] Validating Discovery Page After Amazon.eg [PASS] Amazon.eg Completed Successfully [STEP] Step 3.2 - Validate Dream 2000 Products Carousel [STEP] Store 2/10: Dream 2000 [STEP] Opening Products For Dream 2000 [STEP] Opening Products For Dream 2000 [STEP] Waiting Products For Dream 2000 [INFO] Visible Products For Dream 2000: ['Skyline 43 inch TV HD LED 43NF01', 'SoundCore by Anker R50i VI Earbuds A3969D11', 'Tecno Spark Slim'] [PASS] Products Opened Successfully for Dream 2000 [STEP] Validating Initial Products for Dream 2000 [STEP] Validating Products Carousel for Dream 2000 [INFO] Initial Carousel Transform: matrix(1, 0, 0, 1, 0, 0) [STEP] Moving Products Right For Dream 2000 [INFO] Next Click 1:  [INFO] Next Click 2:  [INFO] Next Click 3:  [INFO] Next Click 4:  [INFO] Next Click 5:  [INFO] Next Click 6:  [INFO] Next Click 7:  [INFO] Next Button No Longer Visible For Dream 2000 [INFO] Total Unique Products Seen For Dream 2000: 10 [STEP] Returning Products To Start For Dream 2000 [INFO] Previous Button No Longer Visible For Dream 2000 [INFO] Final Carousel Transform: matrix(1, 0, 0, 1, 0, 0) [INFO] Initial Carousel Transform: matrix(1, 0, 0, 1, 0, 0) [PASS] Products Carousel Validated For Dream 2000 [PASS] Products Carousel Validation Passed for Dream 2000 [STEP] Validating Discovery Page After Dream 2000 [PASS] Dream 2000 Completed Successfully [STEP] Step 3.3 - Validate Incredideals Products Carousel [STEP] Store 3/10: Incredideals [STEP] Opening Products For Incredideals [STEP] Opening Products For Incredideals [STEP] Waiting Products For Incredideals [INFO] Visible Products For Incredideals: ['Apple iPad Air 11-inch M4 (2026)', 'Apple MacBook Air 13-inch M5 (2026) English Keyboard', 'Apple AirPods Max 2 (2026)'] [PASS] Products Opened Successfully for Incredideals [STEP] Validating Initial Products for Incredideals [STEP] Validating Products Carousel for Incredideals [INFO] Initial Carousel Transform: matrix(1, 0, 0, 1, 0, 0) [STEP] Moving Products Right For Incredideals [INFO] Next Click 1:  [INFO] Next Click 2:  [INFO] Next Click 3:  [INFO] Next Click 4:  [INFO] Next Click 5:  [INFO] Next Click 6:  [INFO] Next Click 7:  [INFO] Next Button No Longer Visible For Incredideals [INFO] Total Unique Products Seen For Incredideals: 10 [STEP] Returning Products To Start For Incredideals [INFO] Previous Button No Longer Visible For Incredideals [INFO] Final Carousel Transform: matrix(1, 0, 0, 1, 0, 0) [INFO] Initial Carousel Transform: matrix(1, 0, 0, 1, 0, 0) [PASS] Products Carousel Validated For Incredideals [PASS] Products Carousel Validation Passed for Incredideals [STEP] Validating Discovery Page After Incredideals [PASS] Incredideals Completed Successfully [STEP] Step 3.4 - Validate Abu Auf Products Carousel [STEP] Store 4/10: Abu Auf [STEP] Opening Products For Abu Auf [STEP] Opening Products For Abu Auf [STEP] Waiting Products For Abu Auf [INFO] Visible Products For Abu Auf: ['Medium roasted plain Abu Auf Coffee - 100 gm', 'Protein Snacks Tomato Basil - 60 gm', 'Wafer stuffed Chocolate Cream - 12 Pieces'] [PASS] Products Opened Successfully for Abu Auf [STEP] Validating Initial Products for Abu Auf [STEP] Validating Products Carousel for Abu Auf [INFO] Initial Carousel Transform: matrix(1, 0, 0, 1, 0, 0) [STEP] Moving Products Right For Abu Auf [INFO] Next Click 1:  [INFO] Next Click 2:  [INFO] Next Button No Longer Visible For Abu Auf [INFO] Total Unique Products Seen For Abu Auf: 5 [STEP] Returning Products To Start For Abu Auf [INFO] Previous Button No Longer Visible For Abu Auf [INFO] Final Carousel Transform: matrix(1, 0, 0, 1, 0, 0) [INFO] Initial Carousel Transform: matrix(1, 0, 0, 1, 0, 0) [PASS] Products Carousel Validated For Abu Auf [PASS] Products Carousel Validation Passed for Abu Auf [STEP] Validating Discovery Page After Abu Auf [PASS] Abu Auf Completed Successfully [STEP] Step 3.5 - Validate Kenzz Products Carousel [STEP] Store 5/10: Kenzz [STEP] Opening Products For Kenzz [STEP] Opening Products For Kenzz [STEP] Waiting Products For Kenzz [INFO] Visible Products For Kenzz: ['التقوي سكر أبيض - 1 كجم', 'سخان مياه تورنيدو غاز - 10 لتر - أبيض GHE-C10CTE-W', 'ورق طباعة A4 الأزهار - 70 جرام'] [PASS] Products Opened Successfully for Kenzz [STEP] Validating Initial Products for Kenzz [STEP] Validating Products Carousel for Kenzz [INFO] Initial Carousel Transform: matrix(1, 0, 0, 1, 0, 0) [STEP] Moving Products Right For Kenzz [INFO] Next Click 1:  [INFO] Next Click 2:  [INFO] Next Button No Longer Visible For Kenzz [INFO] Total Unique Products Seen For Kenzz: 5 [STEP] Returning Products To Start For Kenzz [INFO] Previous Button No Longer Visible For Kenzz [INFO] Final Carousel Transform: matrix(1, 0, 0, 1, 0, 0) [INFO] Initial Carousel Transform: matrix(1, 0, 0, 1, 0, 0) [PASS] Products Carousel Validated For Kenzz [PASS] Products Carousel Validation Passed for Kenzz [STEP] Validating Discovery Page After Kenzz [PASS] Kenzz Completed Successfully [STEP] Step 3.6 - Validate Feel22 Products Carousel [STEP] Store 6/10: Feel22 [STEP] Opening Products For Feel22 [STEP] Opening Products For Feel22 [STEP] Waiting Products For Feel22 [INFO] Visible Products For Feel22: ['Sheglam Pout-Perfect Shine Lip Plumper', 'Maybelline Fit Me Concealer', 'Numbuzin No.9 NAD+ Retinol Volumetox Eye Cream 10ml'] [PASS] Products Opened Successfully for Feel22 [STEP] Validating Initial Products for Feel22 [STEP] Validating Products Carousel for Feel22 [INFO] Initial Carousel Transform: matrix(1, 0, 0, 1, 0, 0) [STEP] Moving Products Right For Feel22 [INFO] Next Click 1:  [INFO] Next Click 2:  [INFO] Next Button No Longer Visible For Feel22 [INFO] Total Unique Products Seen For Feel22: 5 [STEP] Returning Products To Start For Feel22 [INFO] Previous Button No Longer Visible For Feel22 [INFO] Final Carousel Transform: matrix(1, 0, 0, 1, 0, 0) [INFO] Initial Carousel Transform: matrix(1, 0, 0, 1, 0, 0) [PASS] Products Carousel Validated For Feel22 [PASS] Products Carousel Validation Passed for Feel22 [STEP] Validating Discovery Page After Feel22 [PASS] Feel22 Completed Successfully [STEP] Step 3.7 - Validate Ironmist Products Carousel [STEP] Store 7/10: Ironmist [STEP] Opening Products For Ironmist [STEP] Opening Products For Ironmist [STEP] Waiting Products For Ironmist [INFO] Visible Products For Ironmist: ['Ironmist Quad Saver'] [PASS] Products Opened Successfully for Ironmist [STEP] Validating Initial Products for Ironmist [STEP] Validating Products Carousel for Ironmist [INFO] Initial Carousel Transform: matrix(1, 0, 0, 1, 0, 0) [STEP] Moving Products Right For Ironmist [INFO] Next Button No Longer Visible For Ironmist [INFO] Total Unique Products Seen For Ironmist: 1 [STEP] Returning Products To Start For Ironmist [INFO] Previous Button No Longer Visible For Ironmist [INFO] Final Carousel Transform: matrix(1, 0, 0, 1, 0, 0) [INFO] Initial Carousel Transform: matrix(1, 0, 0, 1, 0, 0) [PASS] Products Carousel Validated For Ironmist [PASS] Products Carousel Validation Passed for Ironmist [STEP] Validating Discovery Page After Ironmist [PASS] Ironmist Completed Successfully [STEP] Step 3.8 - Validate 2B Egypt Products Carousel [STEP] Store 8/10: 2B Egypt [STEP] Opening Products For 2B Egypt [STEP] Opening Products For 2B Egypt [STEP] Waiting Products For 2B Egypt [INFO] Visible Products For 2B Egypt: ['OPPO Reno16F 5G - 8GB RAM - 256GB - Pop White', 'Zanussi Automatic Washing Machine 9 Kg Front Loading - 1200 RPM - Digital Multi Program Inverter - Dark Silver - Tc2 Zwf9221sd7 914909476', 'Sokany Microwave Digital 20 Liter - 1100 Watt - Silver - SK10096'] [PASS] Products Opened Successfully for 2B Egypt [STEP] Validating Initial Products for 2B Egypt [STEP] Validating Products Carousel for 2B Egypt [INFO] Initial Carousel Transform: matrix(1, 0, 0, 1, 0, 0) [STEP] Moving Products Right For 2B Egypt [INFO] Next Click 1:  [INFO] Next Click 2:  [INFO] Next Click 3:  [INFO] Next Click 4:  [INFO] Next Click 5:  [INFO] Next Click 6:  [INFO] Next Button No Longer Visible For 2B Egypt [INFO] Total Unique Products Seen For 2B Egypt: 9 [STEP] Returning Products To Start For 2B Egypt [INFO] Previous Button No Longer Visible For 2B Egypt [INFO] Final Carousel Transform: matrix(1, 0, 0, 1, 0, 0) [INFO] Initial Carousel Transform: matrix(1, 0, 0, 1, 0, 0) [PASS] Products Carousel Validated For 2B Egypt [PASS] Products Carousel Validation Passed for 2B Egypt [STEP] Validating Discovery Page After 2B Egypt [PASS] 2B Egypt Completed Successfully [STEP] Step 3.9 - Validate Hedeya Products Carousel [STEP] Store 9/10: Hedeya [STEP] Opening Products For Hedeya [STEP] Opening Products For Hedeya [STEP] Waiting Products For Hedeya [INFO] Visible Products For Hedeya: ['Discovery Seat and Booster', '3in1 Projector Musical Mobile', '5 Pcs Lunch Pack-Coral'] [PASS] Products Opened Successfully for Hedeya [STEP] Validating Initial Products for Hedeya [STEP] Validating Products Carousel for Hedeya [INFO] Initial Carousel Transform: matrix(1, 0, 0, 1, 0, 0) [STEP] Moving Products Right For Hedeya [INFO] Next Click 1:  [INFO] Next Click 2:  [INFO] Next Click 3:  [INFO] Next Click 4:  [INFO] Next Button No Longer Visible For Hedeya [INFO] Total Unique Products Seen For Hedeya: 7 [STEP] Returning Products To Start For Hedeya [INFO] Previous Button No Longer Visible For Hedeya [INFO] Final Carousel Transform: matrix(1, 0, 0, 1, 0, 0) [INFO] Initial Carousel Transform: matrix(1, 0, 0, 1, 0, 0) [PASS] Products Carousel Validated For Hedeya [PASS] Products Carousel Validation Passed for Hedeya [STEP] Validating Discovery Page After Hedeya [PASS] Hedeya Completed Successfully [STEP] Step 3.10 - Validate Ch&Be Products Carousel [STEP] Store 10/10: Ch&Be [STEP] Opening Products For Ch&Be [STEP] Opening Products For Ch&Be [STEP] Waiting Products For Ch&Be [INFO] Visible Products For Ch&Be: ['Hot Air Brush | Pro. (2in1) X Curla Brush', 'Curla Brush X Ceramic Straightener', 'Super Blow Dryer X Smooth Brush'] [PASS] Products Opened Successfully for Ch&Be [STEP] Validating Initial Products for Ch&Be [STEP] Validating Products Carousel for Ch&Be [INFO] Initial Carousel Transform: matrix(1, 0, 0, 1, 0, 0) [STEP] Moving Products Right For Ch&Be [INFO] Next Click 1:  [INFO] Next Click 2:  [INFO] Next Button No Longer Visible For Ch&Be [INFO] Total Unique Products Seen For Ch&Be: 5 [STEP] Returning Products To Start For Ch&Be [INFO] Previous Button No Longer Visible For Ch&Be [INFO] Final Carousel Transform: matrix(1, 0, 0, 1, 0, 0) [INFO] Initial Carousel Transform: matrix(1, 0, 0, 1, 0, 0) [PASS] Products Carousel Validated For Ch&Be [PASS] Products Carousel Validation Passed for Ch&Be [STEP] Validating Discovery Page After Ch&Be [PASS] Ch&Be Completed Successfully [STEP] Step 4 - Final Discovery Page Validation [STEP] Returned To Discovery Page Successfully [PASS] Featured Store Products Carousel Validation Passed"
+        >
+
+        <td>5</td>
+
+        <td style="text-align:left;font-weight:500;">
+            Featured-Stores Products
+        </td>
+
+        <td>
+            
+                    <span class="badge-pass">
+                    PASS
+                    </span>
+                    
+        </td>
+
+        <td>
+            <span style="color:#999;">—</span>
+        </td>
+
+        <td>
+            <button
+                onclick="toggleDetails('details_5')"
+                style="
+                    background:#005bea;
+                    color:white;
+                    border:none;
+                    padding:8px 14px;
+                    border-radius:8px;
+                    cursor:pointer;
+                ">
+                Show
+            </button>
+        </td>
+
+        </tr>
+
+        <tr id="details_5" style="display:none;background:#fafafa;">
+
+        <td colspan="5">
+
+        <div style="
+        padding:20px;
+        text-align:left;
+        ">
+
+        <h3 style="
+        margin-bottom:15px;
+        font-size:20px;
+        ">
+
+        📜 Execution Details
+
+        </h3>
+
+        
+
+        
+
+        <div style="
+        background:#1e1e1e;
+        padding:15px;
+        border-radius:10px;
+        overflow:auto;
+        ">
+
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Running Featured Store Products Carousel Validation
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Discovery Page Ready
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Step 2 - Get Featured Stores
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Featured Stores Found: 10
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Stores: ['Amazon.eg', 'Dream 2000', 'Incredideals', 'Abu Auf', 'Kenzz', 'Feel22', 'Ironmist', '2B Egypt', 'Hedeya', 'Ch&Be']
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Step 3 - Validate Featured Store Products Carousel
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Step 3.1 - Validate Amazon.eg Products Carousel
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Store 1/10: Amazon.eg
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Opening Products For Amazon.eg
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Opening Products For Amazon.eg
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Waiting Products For Amazon.eg
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Visible Products For Amazon.eg: ['TORNADO Gas Water Heater 10 L Petroleum Gas White GHE-C10CTE-W', 'Xiaomi 17T 5G Smartphone (12GB RAM, 256GB Storage), Leica 5x Periscope Camera, 6500mAh Battery, 6.59" 120Hz AMOLED Display, 67W HyperCharge, Opal White + Free Redmi Watch 5 Active', 'Fresh Hammer Gas Cooker 90cm Black 16948, 60 * 90,Cooling fan,Touch Timer, 5 Burners']
+        </div>
+        
+        <div style="
+        color:#28a745;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [PASS] Products Opened Successfully for Amazon.eg
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Validating Initial Products for Amazon.eg
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Validating Products Carousel for Amazon.eg
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Initial Carousel Transform: matrix(1, 0, 0, 1, 0, 0)
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Moving Products Right For Amazon.eg
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Next Click 1: 
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Next Click 2: 
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Next Click 3: 
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Next Click 4: 
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Next Click 5: 
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Next Button No Longer Visible For Amazon.eg
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Total Unique Products Seen For Amazon.eg: 8
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Returning Products To Start For Amazon.eg
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Previous Button No Longer Visible For Amazon.eg
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Final Carousel Transform: matrix(1, 0, 0, 1, 0, 0)
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Initial Carousel Transform: matrix(1, 0, 0, 1, 0, 0)
+        </div>
+        
+        <div style="
+        color:#28a745;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [PASS] Products Carousel Validated For Amazon.eg
+        </div>
+        
+        <div style="
+        color:#28a745;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [PASS] Products Carousel Validation Passed for Amazon.eg
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Validating Discovery Page After Amazon.eg
+        </div>
+        
+        <div style="
+        color:#28a745;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [PASS] Amazon.eg Completed Successfully
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Step 3.2 - Validate Dream 2000 Products Carousel
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Store 2/10: Dream 2000
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Opening Products For Dream 2000
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Opening Products For Dream 2000
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Waiting Products For Dream 2000
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Visible Products For Dream 2000: ['Skyline 43 inch TV HD LED 43NF01', 'SoundCore by Anker R50i VI Earbuds A3969D11', 'Tecno Spark Slim']
+        </div>
+        
+        <div style="
+        color:#28a745;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [PASS] Products Opened Successfully for Dream 2000
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Validating Initial Products for Dream 2000
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Validating Products Carousel for Dream 2000
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Initial Carousel Transform: matrix(1, 0, 0, 1, 0, 0)
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Moving Products Right For Dream 2000
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Next Click 1: 
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Next Click 2: 
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Next Click 3: 
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Next Click 4: 
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Next Click 5: 
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Next Click 6: 
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Next Click 7: 
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Next Button No Longer Visible For Dream 2000
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Total Unique Products Seen For Dream 2000: 10
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Returning Products To Start For Dream 2000
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Previous Button No Longer Visible For Dream 2000
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Final Carousel Transform: matrix(1, 0, 0, 1, 0, 0)
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Initial Carousel Transform: matrix(1, 0, 0, 1, 0, 0)
+        </div>
+        
+        <div style="
+        color:#28a745;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [PASS] Products Carousel Validated For Dream 2000
+        </div>
+        
+        <div style="
+        color:#28a745;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [PASS] Products Carousel Validation Passed for Dream 2000
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Validating Discovery Page After Dream 2000
+        </div>
+        
+        <div style="
+        color:#28a745;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [PASS] Dream 2000 Completed Successfully
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Step 3.3 - Validate Incredideals Products Carousel
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Store 3/10: Incredideals
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Opening Products For Incredideals
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Opening Products For Incredideals
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Waiting Products For Incredideals
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Visible Products For Incredideals: ['Apple iPad Air 11-inch M4 (2026)', 'Apple MacBook Air 13-inch M5 (2026) English Keyboard', 'Apple AirPods Max 2 (2026)']
+        </div>
+        
+        <div style="
+        color:#28a745;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [PASS] Products Opened Successfully for Incredideals
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Validating Initial Products for Incredideals
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Validating Products Carousel for Incredideals
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Initial Carousel Transform: matrix(1, 0, 0, 1, 0, 0)
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Moving Products Right For Incredideals
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Next Click 1: 
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Next Click 2: 
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Next Click 3: 
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Next Click 4: 
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Next Click 5: 
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Next Click 6: 
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Next Click 7: 
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Next Button No Longer Visible For Incredideals
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Total Unique Products Seen For Incredideals: 10
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Returning Products To Start For Incredideals
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Previous Button No Longer Visible For Incredideals
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Final Carousel Transform: matrix(1, 0, 0, 1, 0, 0)
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Initial Carousel Transform: matrix(1, 0, 0, 1, 0, 0)
+        </div>
+        
+        <div style="
+        color:#28a745;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [PASS] Products Carousel Validated For Incredideals
+        </div>
+        
+        <div style="
+        color:#28a745;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [PASS] Products Carousel Validation Passed for Incredideals
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Validating Discovery Page After Incredideals
+        </div>
+        
+        <div style="
+        color:#28a745;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [PASS] Incredideals Completed Successfully
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Step 3.4 - Validate Abu Auf Products Carousel
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Store 4/10: Abu Auf
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Opening Products For Abu Auf
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Opening Products For Abu Auf
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Waiting Products For Abu Auf
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Visible Products For Abu Auf: ['Medium roasted plain Abu Auf Coffee - 100 gm', 'Protein Snacks Tomato Basil - 60 gm', 'Wafer stuffed Chocolate Cream - 12 Pieces']
+        </div>
+        
+        <div style="
+        color:#28a745;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [PASS] Products Opened Successfully for Abu Auf
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Validating Initial Products for Abu Auf
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Validating Products Carousel for Abu Auf
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Initial Carousel Transform: matrix(1, 0, 0, 1, 0, 0)
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Moving Products Right For Abu Auf
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Next Click 1: 
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Next Click 2: 
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Next Button No Longer Visible For Abu Auf
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Total Unique Products Seen For Abu Auf: 5
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Returning Products To Start For Abu Auf
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Previous Button No Longer Visible For Abu Auf
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Final Carousel Transform: matrix(1, 0, 0, 1, 0, 0)
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Initial Carousel Transform: matrix(1, 0, 0, 1, 0, 0)
+        </div>
+        
+        <div style="
+        color:#28a745;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [PASS] Products Carousel Validated For Abu Auf
+        </div>
+        
+        <div style="
+        color:#28a745;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [PASS] Products Carousel Validation Passed for Abu Auf
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Validating Discovery Page After Abu Auf
+        </div>
+        
+        <div style="
+        color:#28a745;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [PASS] Abu Auf Completed Successfully
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Step 3.5 - Validate Kenzz Products Carousel
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Store 5/10: Kenzz
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Opening Products For Kenzz
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Opening Products For Kenzz
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Waiting Products For Kenzz
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Visible Products For Kenzz: ['التقوي سكر أبيض - 1 كجم', 'سخان مياه تورنيدو غاز - 10 لتر - أبيض GHE-C10CTE-W', 'ورق طباعة A4 الأزهار - 70 جرام']
+        </div>
+        
+        <div style="
+        color:#28a745;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [PASS] Products Opened Successfully for Kenzz
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Validating Initial Products for Kenzz
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Validating Products Carousel for Kenzz
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Initial Carousel Transform: matrix(1, 0, 0, 1, 0, 0)
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Moving Products Right For Kenzz
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Next Click 1: 
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Next Click 2: 
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Next Button No Longer Visible For Kenzz
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Total Unique Products Seen For Kenzz: 5
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Returning Products To Start For Kenzz
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Previous Button No Longer Visible For Kenzz
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Final Carousel Transform: matrix(1, 0, 0, 1, 0, 0)
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Initial Carousel Transform: matrix(1, 0, 0, 1, 0, 0)
+        </div>
+        
+        <div style="
+        color:#28a745;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [PASS] Products Carousel Validated For Kenzz
+        </div>
+        
+        <div style="
+        color:#28a745;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [PASS] Products Carousel Validation Passed for Kenzz
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Validating Discovery Page After Kenzz
+        </div>
+        
+        <div style="
+        color:#28a745;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [PASS] Kenzz Completed Successfully
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Step 3.6 - Validate Feel22 Products Carousel
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Store 6/10: Feel22
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Opening Products For Feel22
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Opening Products For Feel22
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Waiting Products For Feel22
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Visible Products For Feel22: ['Sheglam Pout-Perfect Shine Lip Plumper', 'Maybelline Fit Me Concealer', 'Numbuzin No.9 NAD+ Retinol Volumetox Eye Cream 10ml']
+        </div>
+        
+        <div style="
+        color:#28a745;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [PASS] Products Opened Successfully for Feel22
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Validating Initial Products for Feel22
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Validating Products Carousel for Feel22
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Initial Carousel Transform: matrix(1, 0, 0, 1, 0, 0)
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Moving Products Right For Feel22
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Next Click 1: 
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Next Click 2: 
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Next Button No Longer Visible For Feel22
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Total Unique Products Seen For Feel22: 5
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Returning Products To Start For Feel22
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Previous Button No Longer Visible For Feel22
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Final Carousel Transform: matrix(1, 0, 0, 1, 0, 0)
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Initial Carousel Transform: matrix(1, 0, 0, 1, 0, 0)
+        </div>
+        
+        <div style="
+        color:#28a745;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [PASS] Products Carousel Validated For Feel22
+        </div>
+        
+        <div style="
+        color:#28a745;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [PASS] Products Carousel Validation Passed for Feel22
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Validating Discovery Page After Feel22
+        </div>
+        
+        <div style="
+        color:#28a745;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [PASS] Feel22 Completed Successfully
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Step 3.7 - Validate Ironmist Products Carousel
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Store 7/10: Ironmist
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Opening Products For Ironmist
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Opening Products For Ironmist
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Waiting Products For Ironmist
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Visible Products For Ironmist: ['Ironmist Quad Saver']
+        </div>
+        
+        <div style="
+        color:#28a745;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [PASS] Products Opened Successfully for Ironmist
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Validating Initial Products for Ironmist
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Validating Products Carousel for Ironmist
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Initial Carousel Transform: matrix(1, 0, 0, 1, 0, 0)
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Moving Products Right For Ironmist
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Next Button No Longer Visible For Ironmist
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Total Unique Products Seen For Ironmist: 1
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Returning Products To Start For Ironmist
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Previous Button No Longer Visible For Ironmist
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Final Carousel Transform: matrix(1, 0, 0, 1, 0, 0)
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Initial Carousel Transform: matrix(1, 0, 0, 1, 0, 0)
+        </div>
+        
+        <div style="
+        color:#28a745;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [PASS] Products Carousel Validated For Ironmist
+        </div>
+        
+        <div style="
+        color:#28a745;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [PASS] Products Carousel Validation Passed for Ironmist
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Validating Discovery Page After Ironmist
+        </div>
+        
+        <div style="
+        color:#28a745;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [PASS] Ironmist Completed Successfully
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Step 3.8 - Validate 2B Egypt Products Carousel
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Store 8/10: 2B Egypt
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Opening Products For 2B Egypt
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Opening Products For 2B Egypt
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Waiting Products For 2B Egypt
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Visible Products For 2B Egypt: ['OPPO Reno16F 5G - 8GB RAM - 256GB - Pop White', 'Zanussi Automatic Washing Machine 9 Kg Front Loading - 1200 RPM - Digital Multi Program Inverter - Dark Silver - Tc2 Zwf9221sd7 914909476', 'Sokany Microwave Digital 20 Liter - 1100 Watt - Silver - SK10096']
+        </div>
+        
+        <div style="
+        color:#28a745;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [PASS] Products Opened Successfully for 2B Egypt
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Validating Initial Products for 2B Egypt
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Validating Products Carousel for 2B Egypt
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Initial Carousel Transform: matrix(1, 0, 0, 1, 0, 0)
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Moving Products Right For 2B Egypt
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Next Click 1: 
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Next Click 2: 
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Next Click 3: 
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Next Click 4: 
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Next Click 5: 
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Next Click 6: 
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Next Button No Longer Visible For 2B Egypt
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Total Unique Products Seen For 2B Egypt: 9
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Returning Products To Start For 2B Egypt
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Previous Button No Longer Visible For 2B Egypt
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Final Carousel Transform: matrix(1, 0, 0, 1, 0, 0)
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Initial Carousel Transform: matrix(1, 0, 0, 1, 0, 0)
+        </div>
+        
+        <div style="
+        color:#28a745;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [PASS] Products Carousel Validated For 2B Egypt
+        </div>
+        
+        <div style="
+        color:#28a745;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [PASS] Products Carousel Validation Passed for 2B Egypt
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Validating Discovery Page After 2B Egypt
+        </div>
+        
+        <div style="
+        color:#28a745;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [PASS] 2B Egypt Completed Successfully
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Step 3.9 - Validate Hedeya Products Carousel
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Store 9/10: Hedeya
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Opening Products For Hedeya
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Opening Products For Hedeya
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Waiting Products For Hedeya
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Visible Products For Hedeya: ['Discovery Seat and Booster', '3in1 Projector Musical Mobile', '5 Pcs Lunch Pack-Coral']
+        </div>
+        
+        <div style="
+        color:#28a745;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [PASS] Products Opened Successfully for Hedeya
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Validating Initial Products for Hedeya
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Validating Products Carousel for Hedeya
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Initial Carousel Transform: matrix(1, 0, 0, 1, 0, 0)
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Moving Products Right For Hedeya
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Next Click 1: 
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Next Click 2: 
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Next Click 3: 
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Next Click 4: 
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Next Button No Longer Visible For Hedeya
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Total Unique Products Seen For Hedeya: 7
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Returning Products To Start For Hedeya
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Previous Button No Longer Visible For Hedeya
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Final Carousel Transform: matrix(1, 0, 0, 1, 0, 0)
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Initial Carousel Transform: matrix(1, 0, 0, 1, 0, 0)
+        </div>
+        
+        <div style="
+        color:#28a745;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [PASS] Products Carousel Validated For Hedeya
+        </div>
+        
+        <div style="
+        color:#28a745;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [PASS] Products Carousel Validation Passed for Hedeya
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Validating Discovery Page After Hedeya
+        </div>
+        
+        <div style="
+        color:#28a745;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [PASS] Hedeya Completed Successfully
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Step 3.10 - Validate Ch&Be Products Carousel
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Store 10/10: Ch&Be
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Opening Products For Ch&Be
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Opening Products For Ch&Be
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Waiting Products For Ch&Be
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Visible Products For Ch&Be: ['Hot Air Brush | Pro. (2in1) X Curla Brush', 'Curla Brush X Ceramic Straightener', 'Super Blow Dryer X Smooth Brush']
+        </div>
+        
+        <div style="
+        color:#28a745;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [PASS] Products Opened Successfully for Ch&Be
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Validating Initial Products for Ch&Be
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Validating Products Carousel for Ch&Be
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Initial Carousel Transform: matrix(1, 0, 0, 1, 0, 0)
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Moving Products Right For Ch&Be
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Next Click 1: 
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Next Click 2: 
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Next Button No Longer Visible For Ch&Be
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Total Unique Products Seen For Ch&Be: 5
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Returning Products To Start For Ch&Be
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Previous Button No Longer Visible For Ch&Be
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Final Carousel Transform: matrix(1, 0, 0, 1, 0, 0)
+        </div>
+        
+        <div style="
+        color:#00bcd4;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [INFO] Initial Carousel Transform: matrix(1, 0, 0, 1, 0, 0)
+        </div>
+        
+        <div style="
+        color:#28a745;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [PASS] Products Carousel Validated For Ch&Be
+        </div>
+        
+        <div style="
+        color:#28a745;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [PASS] Products Carousel Validation Passed for Ch&Be
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Validating Discovery Page After Ch&Be
+        </div>
+        
+        <div style="
+        color:#28a745;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [PASS] Ch&Be Completed Successfully
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Step 4 - Final Discovery Page Validation
+        </div>
+        
+        <div style="
+        color:#7b1fa2;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [STEP] Returned To Discovery Page Successfully
+        </div>
+        
+        <div style="
+        color:#28a745;
+        margin-bottom:6px;
+        font-family:Consolas, monospace;
+        white-space:pre-wrap;
+        ">
+        [PASS] Featured Store Products Carousel Validation Passed
+        </div>
+        
+
+        </div>
+
+        </div>
+
+        </td>
+
+        </tr>
+        
+
+                </tbody>
+
+                </table>
+
+                </div>
+
+                <div class="footer">
+
+                    <hr style="margin-bottom:20px;border:none;border-top:1px solid #ddd;">
+
+                    <p>
+                        © 2026 <strong>WaffarX Automation Framework</strong>
+                    </p>
+
+                    <p>
+                        📅 Generated on
+                        <strong>07 Sep 2026 - 07:44:31 PM</strong>
+                    </p>
+
+                    <p style="margin-top:10px;font-size:15px;color:#444;">
+                        👨‍💻 Tester :
+                        <strong style="color:#005bea;">
+                            Nohair Gamal
+                        </strong>
+                    </p>
+
+                </div>
+
+        </div>
+        <script>
+
+        function toggleDetails(id){
+
+            const row = document.getElementById(id);
+
+            if(row.style.display === "table-row"){
+
+                row.style.display = "none";
+
+            }else{
+
+                row.style.display = "table-row";
+
+            }
+
+        }
+
+
+
+
+
+        const testsTable =document.querySelectorAll(".table-box")[1];
+        const searchBox = document.getElementById("searchBox");
+        const statusFilter = document.getElementById("statusFilter");
+        const sectionFilter = document.getElementById("sectionFilter");
+        const searchMode =
+        document.getElementById("searchMode");
+        const counter = document.getElementById("filterCounter");
+
+        const rows = document.querySelectorAll(".test-row");
+
+        const sections = new Set();
+
+        rows.forEach(row => {
+
+            const section = row.dataset.section || "";
+
+            if (section) {
+
+                sections.add(section);
+
+            }
+
+        });
+
+        sections.forEach(section => {
+
+            const option = document.createElement("option");
+
+            option.value = section;
+
+            option.textContent = section;
+
+            sectionFilter.appendChild(option);
+
+        });
+
+        function filterTests(){
+
+            const text = searchBox.value.toLowerCase();
+
+            const status = statusFilter.value;
+
+            const section = sectionFilter.value;
+            const mode =
+            searchMode.value;
+
+            let visible = 0;
+            testsTable.classList.add(
+                "table-loading"
+                );
+            rows.forEach(row=>{
+
+                row.classList.add("animate");
+
+            });
+
+            rows.forEach(row => {
+
+                let matchName = false;
+
+                if(mode === "name"){
+
+                    matchName =
+                        row.dataset.name
+                        .toLowerCase()
+                        .includes(text);
+
+                }
+
+                else if(mode === "logs"){
+
+                    matchName =
+                        row.dataset.logs
+                        .toLowerCase()
+                        .includes(text);
+
+                }
+
+                else{
+
+                    matchName =
+
+                        row.dataset.name
+                        .toLowerCase()
+                        .includes(text)
+
+                        ||
+
+                        row.dataset.logs
+                        .toLowerCase()
+                        .includes(text);
+
+                }
+
+                const matchStatus =
+                    status === "All" ||
+                    row.dataset.status === status;
+
+                const matchSection =
+                    section === "All" ||
+                    row.dataset.section === section;
+
+                if(matchName && matchStatus && matchSection){
+
+                    row.style.display = "";
+                    setTimeout(()=>{
+
+                        row.classList.remove(
+                            "animate"
+                        );
+
+                    },visible*40);
+
+                    visible++;
+
+                }
+
+                else{
+
+                    row.classList.add(
+                        "animate"
+                    );
+
+                    row.style.display = "none";
+
+                }
+
+            });
+
+            counter.textContent =
+            `Showing ${visible} Tests`;
+
+            setTimeout(()=>{
+
+            testsTable.classList.remove(
+            "table-loading"
+            );
+
+            },180);
+
+        }
+
+        searchBox.addEventListener(
+            "keyup",
+            filterTests
+        );
+        searchMode.addEventListener(
+            "change",
+            filterTests
+        );
+        searchMode.addEventListener("change",()=>{
+
+            if(searchMode.value==="name"){
+
+                searchBox.placeholder =
+                "🔍 Search Test Name...";
+
+            }
+
+            else if(searchMode.value==="logs"){
+
+                searchBox.placeholder =
+                "🔍 Search Logs...";
+
+            }
+
+            else{
+
+                searchBox.placeholder =
+                "🔍 Search Tests & Logs...";
+
+            }
+
+        });
+
+        statusFilter.addEventListener(
+            "change",
+            filterTests
+        );
+
+        sectionFilter.addEventListener(
+        "change",
+        () => {
+
+            summaryRows.forEach(row => {
+
+                row.classList.remove(
+                    "section-summary-selected"
+                );
+
+                if (
+                    row.dataset.section ===
+                    sectionFilter.value
+                ) {
+
+                    row.classList.add(
+                        "section-summary-selected"
+                    );
+
+                }
+
+            });
+
+            filterTests();
+
+        }
+    );
+        const summaryRows =
+
+        document.querySelectorAll(
+        ".section-summary-row"
+        );
+
+        summaryRows.forEach(row=>{
+
+        row.addEventListener("click",(e)=>{
+
+            // Remove previous selection
+            summaryRows.forEach(r=>
+                r.classList.remove(
+                    "section-summary-selected"
+                )
+            );
+
+            row.classList.add(
+                "section-summary-selected"
+            );
+
+            // ===========================
+            // Ripple Effect
+            // ===========================
+
+            const ripple =
+            document.createElement("span");
+
+            ripple.className = "ripple";
+
+            const rect =
+            row.getBoundingClientRect();
+
+            const size =
+            Math.max(
+                rect.width,
+                rect.height
+            );
+
+            ripple.style.width =
+            size + "px";
+
+            ripple.style.height =
+            size + "px";
+
+            ripple.style.left =
+            (e.clientX - rect.left - size/2)
+            + "px";
+
+            ripple.style.top =
+            (e.clientY - rect.top - size/2)
+            + "px";
+
+            row.appendChild(ripple);
+
+            ripple.addEventListener(
+                "animationend",
+                ()=>ripple.remove()
+            );
+
+            sectionFilter.value =
+                row.dataset.section;
+
+            filterTests();
+
+        });
+
+    });
+
+        filterTests();
+        </script>
+
+        </body>
+
+        </html>
+        
